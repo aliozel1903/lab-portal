@@ -185,6 +185,7 @@ it('yazdırma sayfası belge uç noktasını kullanır', function () {
 /* ---------------- Log kayıtları ---------------- */
 
 it('yeni kayıt logunda hasta adı maskeli yazılır', function () {
+    config(['app.demo_mode' => true]);
     Sanctum::actingAs(maskUser());
 
     $barcode = $this->postJson('/api/sonuclar', [
@@ -203,6 +204,7 @@ it('yeni kayıt logunda hasta adı maskeli yazılır', function () {
 });
 
 it('sistem logları ekranında hasta adı görünmez', function () {
+    config(['app.demo_mode' => true]);
     Sanctum::actingAs(maskUser());
     $this->postJson('/api/sonuclar', [
         'identity_number' => '10000000147',

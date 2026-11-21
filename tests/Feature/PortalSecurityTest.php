@@ -78,6 +78,9 @@ it('geçersiz kimlik numarasıyla kayıt eklenemez', function (string $identity)
     expect(TestResult::count())->toBe(0);
 })->with(['ahmet', '12345678901', '123', '0123456789']);
 
+// Gerçek kuralın doğru çalıştığını ölçmek için gerçek formatta geçerli bir
+// numara gerekir. 10000000147 yaygın olarak kullanılan bir test numarasıdır;
+// başka hiçbir testte gerçek formatta numara kullanılmaz.
 it('geçerli kimlik numarasıyla kayıt eklenir ve barkod sistem tarafından üretilir', function () {
     Sanctum::actingAs(makeUser());
 
@@ -96,6 +99,7 @@ it('geçerli kimlik numarasıyla kayıt eklenir ve barkod sistem tarafından ür
 });
 
 it('hasta adında HTML etiketi kabul etmez', function () {
+    config(['app.demo_mode' => true]);
     Sanctum::actingAs(makeUser());
 
     $this->postJson('/api/sonuclar', [
@@ -108,6 +112,7 @@ it('hasta adında HTML etiketi kabul etmez', function () {
 });
 
 it('kullanıcının gönderdiği barkod yok sayılır, her kayda farklı barkod üretilir', function () {
+    config(['app.demo_mode' => true]);
     Sanctum::actingAs(makeUser());
 
     foreach (['10000000147', '10000000147'] as $identity) {
