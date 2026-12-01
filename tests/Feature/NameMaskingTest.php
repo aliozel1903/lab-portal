@@ -321,3 +321,10 @@ it('demo verileri maskeli loglarla yüklenir ve tekrar çalıştırınca çoğal
 });
 
 afterEach(fn () => setSeedPasswords(null, null));
+
+it('tam adı göster düğmesi emoji yerine SVG göz simgesi kullanır', function () {
+    $this->get('/')->assertOk()
+        ->assertSee('class="bi bi-eye"', false)
+        ->assertSee('class="bi bi-eye-slash"', false)
+        ->assertDontSee('👁');
+});
