@@ -78,14 +78,13 @@ it('geçersiz kimlik numarasıyla kayıt eklenemez', function (string $identity)
     expect(TestResult::count())->toBe(0);
 })->with(['ahmet', '12345678901', '123', '0123456789']);
 
-// Gerçek kuralın doğru çalıştığını ölçmek için gerçek formatta geçerli bir
-// numara gerekir. 10000000147 yaygın olarak kullanılan bir test numarasıdır;
-// başka hiçbir testte gerçek formatta numara kullanılmaz.
+// Gerçek kuralı ölçmek için gerçek formatta geçerli bir numara gerekir; depoda
+// sabit yazılmaz, her çalıştırmada rastgele üretilir (tests/Pest.php).
 it('geçerli kimlik numarasıyla kayıt eklenir ve barkod sistem tarafından üretilir', function () {
     Sanctum::actingAs(makeUser());
 
     $response = $this->postJson('/api/sonuclar', [
-        'identity_number' => '10000000147',
+        'identity_number' => randomRealIdentityNumber(),
         'full_name' => 'mehmet demir',
         'test_name' => 'Kan Tahlili',
         'result_details' => 'Detaylar',
@@ -206,7 +205,7 @@ it('demo modunda gerçek olabilecek kimlik numarasıyla kayıt eklenemez', funct
     Sanctum::actingAs(makeUser());
 
     $this->postJson('/api/sonuclar', [
-        'identity_number' => '10000000147',
+        'identity_number' => randomRealIdentityNumber(),
         'full_name' => 'Mehmet Demir',
         'barcode_number' => 'BARKOD999',
         'test_name' => 'Kan Tahlili',
