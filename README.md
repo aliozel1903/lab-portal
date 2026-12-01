@@ -1,7 +1,7 @@
 # Lab Portal
 
 Laboratuvar tahlil sonuçlarının kaydedildiği ve hastaların kendi sonuçlarını
-sorgulayabildiği tek sayfalık web uygulaması. Laravel 12 ve PostgreSQL ile
+sorgulayabildiği tek sayfalık web uygulaması. Laravel 13 ve PostgreSQL ile
 geliştirilmiştir.
 
 Sağlık verisi KVKK kapsamında özel nitelikli kişisel veri olduğu için proje,
@@ -15,14 +15,18 @@ veri güvenliği öncelikli tasarlanmıştır. Ayrıntılar
 ## Özellikler
 
 - **Hasta sorgulama** — Hasta, barkod numarası ve T.C. Kimlik Numarasının son
-  4 hanesiyle yalnızca kendi sonucuna ulaşır.
+  4 hanesiyle yalnızca kendi sonucuna ulaşır. Sonuçta ad maskeli gösterilir.
 - **Laborant paneli** — Tahlil sonucu ekleme, düzenleme, arama ve sayfalama.
+- **Maskeli ad gösterimi** — Listelerde hasta adları `A*** Y***` biçimindedir;
+  tam ad yalnızca personel tarafından, tek tek ve loglanarak açılır.
 - **Yönetici yetkileri** — Kayıt silme, çöp kutusu ve sistem işlem logları
   yalnızca `admin` rolündeki kullanıcılara açıktır.
 - **Çöp kutusu** — Silinen kayıtlar kalıcı olarak kaybolmaz, geri yüklenebilir.
 - **Resmî belge çıktısı** — Tahlil sonucu yazdırılabilir/PDF olarak kaydedilebilir.
-- **İşlem logları** — Ekleme, güncelleme, silme ve geri yükleme işlemleri
-  kullanıcı bilgisiyle birlikte kaydedilir.
+- **İşlem logları** — Ekleme, güncelleme, silme, geri yükleme, ad görüntüleme
+  ve yazdırma işlemleri kullanıcı bilgisiyle birlikte kaydedilir.
+- **Salt okunur demo** — Herkese açık demoda kayıt eklemek, düzenlemek ve
+  silmek sunucuda kapalıdır; kimse demoya gerçek veri yazamaz.
 
 Sorgulama ekranı, personel girişi ve yönetim paneli tek bir sayfada
 (`/`) toplanmıştır; bölümler arası geçişte sayfa yenilenmez.
@@ -214,8 +218,17 @@ php artisan loglar:ad-maskele --uygula
 ./vendor/bin/pest
 ```
 
-Testler kimlik numarası doğrulama algoritmasını, yetkilendirme kurallarını ve
-herkese açık sorgulama uç noktasının veri sızdırmadığını kapsar.
+Testler şunları kapsar: kimlik numarası doğrulama algoritması ve demo kuralı,
+yetkilendirme (yönetici, laborant, yetkisiz kullanıcı), herkese açık
+sorgulamanın veri sızdırmaması, maskeli ad gösterimi ve tam ad açmanın
+loglanması, barkod kilidi ve istek sınırları, erişim loglarında IP ve kimlik
+numarası tutulmaması, salt okunur demoda yazma isteklerinin reddedilmesi ve
+iletişim adresinin sayfa kaynağında açık yazılmaması.
+
+Depo herkese açık olduğu için testlerde gerçek kurala göre geçerli hiçbir
+T.C. Kimlik Numarası sabit olarak yazılmaz. Gerçek kuralı ölçen testler
+numarayı her çalıştırmada rastgele üretir (`tests/Pest.php`); diğer testler ve
+demo verisi yalnızca gerçek bir kişiye ait olamayacak demo numaralarını kullanır.
 
 ## Dağıtım (Vercel)
 
@@ -280,13 +293,21 @@ veritabanı bilgilerini açığa çıkarır.
 ## Proje Yapısı
 
 ```
+app/Console/Commands/       Tek seferlik bakım komutu (eski loglarda adları maskeleme)
 app/Http/Controllers/Api/   API denetleyicileri (kimlik doğrulama, tahlil sonuçları)
-app/Http/Middleware/        Yönetici yetki kontrolü
-app/Models/                 Patient, TestResult, SystemLog, User
+app/Http/Middleware/        Yönetici ve personel yetki kontrolü, salt okunur demo
+app/Models/                 Patient, TestResult, SystemLog, AccessLog, User
 app/Rules/                  T.C. Kimlik Numarası doğrulama kuralı
+database/seeders/           Başlangıç hesapları ve kurgusal demo verisi
 resources/views/portal.blade.php   Tek sayfalık arayüz
 resources/views/print.blade.php    Yazdırılabilir sonuç belgesi
 routes/api.php              API rotaları
 routes/web.php              Sayfa rotaları
 tests/                      Pest testleri
 ```
+
+## İletişim
+
+Sorular ve geri bildirim için canlı demonun alt kısmındaki **İletişim**
+bağlantısı kullanılabilir. E-posta adresi, spam toplayan botlara karşı sayfa
+kaynağında açık yazılmaz; bağlantıya tıklandığında tarayıcıda oluşturulur.

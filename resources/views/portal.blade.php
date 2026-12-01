@@ -343,6 +343,14 @@
   </div>
 </div>
 
+{{-- İletişim bilgisi: adres sayfa kaynağında açık yazılmaz (spam toplayan
+     botlar bulamasın diye ters çevrilmiş olarak durur); bağlantıya
+     tıklandığında tarayıcıda birleştirilip e-posta uygulaması açılır. --}}
+<footer class="container text-center small text-muted border-top py-3 mt-4 mb-2">
+    Lab Portal &middot; Ali Özel &middot;
+    <a href="#" id="contactLink" class="link-secondary" data-r="ved.lezoila@olleh" rel="nofollow">İletişim</a>
+</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script>
@@ -397,6 +405,12 @@ $(function () {
      * T.C. Kimlik Numarası doğrulaması (sunucudaki kuralın aynısı)
      * --------------------------------------------------------------- */
     var DEMO_MODE = @json((bool) config('app.demo_mode'));
+
+    // İletişim bağlantısı: adres yalnızca tıklanınca birleştirilir
+    $('#contactLink').on('click', function (e) {
+        e.preventDefault();
+        window.location.href = 'mai' + 'lto:' + String($(this).data('r')).split('').reverse().join('');
+    });
 
     // Salt okunur demoda içerik değiştiren düğmeler devre dışı gösterilir.
     // Asıl koruma sunucudadır; bu yalnızca kullanıcıyı bilgilendirmek içindir.
