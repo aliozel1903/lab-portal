@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\BlockWritesInReadonlyDemo;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Http\Middleware\EnsureUserIsStaff;
 use Illuminate\Foundation\Application;
@@ -32,6 +33,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin' => EnsureUserIsAdmin::class,
             'staff' => EnsureUserIsStaff::class,
+            'demo.readonly' => BlockWritesInReadonlyDemo::class,
         ]);
 
         // Vercel'de istekler fonksiyona Vercel'in kendi aracısı üzerinden

@@ -90,6 +90,24 @@ Herkese açık demo kurulumu `DEMO_MODE=true` ile çalışır. Bu modda:
 Gerçek bir kurumda kullanılacaksa `DEMO_MODE` kapatılır; doğrulama gerçek
 T.C. Kimlik Numaralarını kabul eden standart kurala döner.
 
+### Salt okunur demo
+
+Canlı demo (`lab.aliozel.dev`) ayrıca **salt okunurdur** (`DEMO_READONLY=true`).
+Personel ya da yönetici olarak giriş yapılsa bile kayıt eklenemez,
+düzenlenemez, silinemez ve çöp kutusundan geri yüklenemez; böylece kimse
+demoya gerçek bir hasta adı ya da tahlil sonucu yazamaz. Bu dört istek
+sunucuda `BlockWritesInReadonlyDemo` ara katmanıyla, denetleyiciye hiç
+ulaşmadan 403 ile reddedilir. Arayüzdeki ilgili düğmeler devre dışı görünür
+ve uyarı şeridinde "Demo salt okunurdur." yazar; ama asıl koruma sunucudadır.
+
+Hasta sorgulama, giriş/çıkış, listeleme, istatistikler, tam adı gösterme,
+sistem ve erişim logları ile yazdırma çalışmaya devam eder. Uygulamanın kendi
+kayıtları (giriş token'ı, işlem ve erişim logları) yazılmaya devam eder.
+
+`DEMO_READONLY`, `DEMO_MODE`'dan bağımsızdır ve varsayılan olarak kapalıdır.
+Yerelde denemek için `.env` dosyasında `DEMO_READONLY=true` yapılır ve
+sunucu yeniden başlatılır; kapatmak için değer `false` yapılır.
+
 > **Not:** Gerçek hasta verisiyle çalışacak bir kurulumda KVKK'nın özel
 > nitelikli veri ve yurt dışına aktarım hükümleri ayrıca değerlendirilmelidir.
 > Demo, verinin yurt dışındaki bulut sağlayıcılarda (Vercel, Neon) tutulduğu
@@ -250,6 +268,7 @@ APP_ENV=uzak php artisan db:seed --class=DemoDataSeeder --force
 | `QUEUE_CONNECTION` | `sync` |
 | `LOG_CHANNEL` | `stderr` |
 | `DEMO_MODE` | `true` (herkese açık demo için) |
+| `DEMO_READONLY` | `true` (herkese açık demoda kayıt eklemeyi, düzenlemeyi ve silmeyi kapatır) |
 
 `SEED_*` değişkenleri Vercel'e **eklenmez**. Yalnızca hesapları oluşturan
 seeder'ı okur ve seeder 4. adımdaki gibi yerelden çalıştırılır; hesap

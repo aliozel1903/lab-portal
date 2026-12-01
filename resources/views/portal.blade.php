@@ -29,9 +29,14 @@
     </div>
 </nav>
 
-@if (config('app.demo_mode'))
+@if (config('app.demo_mode') || config('app.demo_readonly'))
     <div class="bg-warning-subtle border-bottom border-warning-subtle text-warning-emphasis text-center small py-2 px-3" role="note">
-        <strong>Bu bir demo sistemidir.</strong> Tüm hasta ve tahlil verileri kurgusaldır.
+        @if (config('app.demo_mode'))
+            <strong>Bu bir demo sistemidir.</strong> Tüm hasta ve tahlil verileri kurgusaldır.
+        @endif
+        @if (config('app.demo_readonly'))
+            <strong>Demo salt okunurdur.</strong>
+        @endif
     </div>
 @endif
 
@@ -153,7 +158,14 @@
             <h4 class="mb-0">Sistemdeki Tahlil Sonuçları</h4>
             <div>
                 <button class="btn btn-secondary fw-bold me-2 admin-only d-none" id="trashBtn">🗑️ Çöp Kutusu</button>
-                <button class="btn btn-success fw-bold" id="addNewBtn">+ Yeni Kayıt Ekle</button>
+                @if (config('app.demo_readonly'))
+                    {{-- Devre dışı düğme fare olaylarını almadığı için açıklama sarmalayıcıda --}}
+                    <span class="d-inline-block" tabindex="0" title="Demo salt okunurdur">
+                        <button class="btn btn-success fw-bold" id="addNewBtn" disabled>+ Yeni Kayıt Ekle</button>
+                    </span>
+                @else
+                    <button class="btn btn-success fw-bold" id="addNewBtn">+ Yeni Kayıt Ekle</button>
+                @endif
             </div>
         </div>
 
@@ -385,6 +397,18 @@ $(function () {
      * T.C. Kimlik Numarası doğrulaması (sunucudaki kuralın aynısı)
      * --------------------------------------------------------------- */
     var DEMO_MODE = @json((bool) config('app.demo_mode'));
+
+    // Salt okunur demoda içerik değiştiren düğmeler devre dışı gösterilir.
+    // Asıl koruma sunucudadır; bu yalnızca kullanıcıyı bilgilendirmek içindir.
+    var DEMO_READONLY = @json((bool) config('app.demo_readonly'));
+
+    function writeButton(html) {
+        if (!DEMO_READONLY) {
+            return html;
+        }
+        return '<span class="d-inline-block" tabindex="0" title="Demo salt okunurdur">' +
+            html.replace('<button ', '<button disabled ') + '</span>';
+    }
 
     function validateIdentityNumber(value) {
         if (!/^\d+$/.test(value)) {
@@ -646,7 +670,7 @@ $(function () {
                             ? ' <button type="button" class="btn btn-sm btn-link p-0 ms-1 text-decoration-none reveal-name-btn" data-id="' + esc(item.id) + '" title="Tam adı göster" aria-label="Tam adı göster" aria-pressed="false">👁</button>'
                             : '';
                         var deleteBtn = isAdmin
-                            ? '<button class="btn btn-sm btn-outline-danger delete-btn" data-id="' + esc(item.id) + '">Sil</button>'
+                            ? writeButton('<button class="btn btn-sm btn-outline-danger delete-btn" data-id="' + esc(item.id) + '">Sil</button>')
                             : '';
 
                         tbody.append(
@@ -658,7 +682,7 @@ $(function () {
                                 '<td>' + esc(formatDate(item.created_at)) + '</td>' +
                                 '<td>' +
                                     '<a href="/yazdir/' + encodeURIComponent(item.id) + '" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary">Yazdır</a> ' +
-                                    '<button class="btn btn-sm btn-outline-primary edit-btn" data-id="' + esc(item.id) + '">Düzenle</button> ' +
+                                    writeButton('<button class="btn btn-sm btn-outline-primary edit-btn" data-id="' + esc(item.id) + '">Düzenle</button>') + ' ' +
                                     deleteBtn +
                                 '</td>' +
                             '</tr>'
@@ -986,7 +1010,7 @@ $(function () {
                                 '<td class="fw-bold">' + esc(patientName) + '</td>' +
                                 '<td>' + esc(item.test_name) + '</td>' +
                                 '<td class="text-danger">' + esc(formatDateTime(item.deleted_at)) + '</td>' +
-                                '<td><button class="btn btn-sm btn-success restore-btn" data-id="' + esc(item.id) + '">Geri Yükle</button></td>' +
+                                '<td>' + writeButton('<button class="btn btn-sm btn-success restore-btn" data-id="' + esc(item.id) + '">Geri Yükle</button>') + '</td>' +
                             '</tr>'
                         );
                     });

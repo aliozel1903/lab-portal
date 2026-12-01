@@ -35,10 +35,15 @@ Route::middleware('auth:sanctum')->group(function () {
     // Dashboard istatistikleri
     Route::get('/istatistikler', [TestResultController::class, 'getStatistics']);
 
-    // Yeni kayıt ekleme
-    Route::post('/sonuclar', [TestResultController::class, 'store']);
+    // İçerik değiştiren dört rota (ekleme, düzenleme, geri yükleme, silme)
+    // salt okunur demoda 'demo.readonly' ile reddedilir.
 
-    Route::put('/sonuclar/{id}', [TestResultController::class, 'update'])->whereNumber('id');
+    // Yeni kayıt ekleme
+    Route::post('/sonuclar', [TestResultController::class, 'store'])
+        ->middleware('demo.readonly');
+
+    Route::put('/sonuclar/{id}', [TestResultController::class, 'update'])->whereNumber('id')
+        ->middleware('demo.readonly');
 
     // Hastanın tam adını açan uç noktalar yalnızca laboratuvar personeline
     // açıktır; ad açma ve yazdırma ayrıca sistem loguna yazılır
@@ -56,9 +61,11 @@ Route::middleware('auth:sanctum')->group(function () {
         // Çöp kutusu rotaları parametreli rotalardan önce tanımlanmalı
         Route::get('/sonuclar/cop-kutusu', [TestResultController::class, 'getTrashedResults']);
         Route::put('/sonuclar/{id}/geri-yukle', [TestResultController::class, 'restore'])
-            ->whereNumber('id');
+            ->whereNumber('id')
+            ->middleware('demo.readonly');
 
-        Route::delete('/sonuclar/{id}', [TestResultController::class, 'destroy'])->whereNumber('id');
+        Route::delete('/sonuclar/{id}', [TestResultController::class, 'destroy'])->whereNumber('id')
+            ->middleware('demo.readonly');
         Route::get('/loglar', [TestResultController::class, 'getLogs']);
         Route::get('/erisim-loglari', [TestResultController::class, 'getAccessLogs']);
     });

@@ -138,4 +138,19 @@ return [
 
     'demo_mode' => (bool) env('DEMO_MODE', false),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Salt Okunur Demo
+    |--------------------------------------------------------------------------
+    |
+    | Açıkken kayıt ekleme, düzenleme, silme ve çöp kutusundan geri yükleme
+    | istekleri sunucuda reddedilir (BlockWritesInReadonlyDemo). Herkese açık
+    | demoda kimsenin gerçek hasta verisi girememesi içindir. Sorgulama, giriş,
+    | listeleme, ad gösterme, loglar ve yazdırma çalışmaya devam eder.
+    | demo_mode'dan bağımsızdır; yerelde kapalı kalır.
+    |
+    */
+
+    'demo_readonly' => (bool) env('DEMO_READONLY', false),
+
 ];
