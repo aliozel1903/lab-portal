@@ -9,7 +9,7 @@
 phpunit.xml
 .editorconfig
 .gitattributes
-# Vite kurulumu kullanılmıyor (arayüz CDN'den yükleniyor); Vercel bu dosyaları
+# Vite kurulumu kullanılmıyor (arayüz kütüphaneleri public/assets altında); Vercel bu dosyaları
 # görürse "npm run build" çalıştırmaya çalışıp başarısız oluyor.
 package.json
 package-lock.json

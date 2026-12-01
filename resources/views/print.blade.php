@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ config('app.demo_mode') ? 'TEST BELGESİ - Tahlil Sonucu' : 'Resmi Tahlil Sonuç Belgesi' }}</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/assets/bootstrap-5.3.2/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN">
     <style>
         /* Sadece yazıcıda (veya PDF'te) geçerli olan CSS kuralları */
         @media print {
@@ -81,7 +81,7 @@
     </div>
 </div>
 
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="/assets/jquery-3.7.1/jquery.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="></script>
 <script>
     $(document).ready(function() {
         // Güvenlik: Admin panelindeki token'ı alıyoruz

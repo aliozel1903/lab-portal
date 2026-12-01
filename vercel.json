@@ -7,6 +7,13 @@
     },
     "routes": [
         {
+            "src": "/assets/(.*)",
+            "dest": "/public/assets/$1",
+            "headers": {
+                "Cache-Control": "public, max-age=31536000, immutable"
+            }
+        },
+        {
             "src": "/favicon.ico",
             "dest": "/public/favicon.ico"
         },

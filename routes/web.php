@@ -8,6 +8,9 @@ Route::get('/', function () {
     return view('portal');
 })->name('portal');
 
+// KVKK 10. madde aydınlatma metni (veri sorumlusu, işlenen veriler, haklar)
+Route::view('/gizlilik', 'gizlilik')->name('gizlilik');
+
 // Eski adresler kayıtlı bağlantıların kırılmaması için portala yönlendirilir
 Route::redirect('/login', '/');
 Route::redirect('/admin', '/');

@@ -143,6 +143,19 @@ dışındadır.)
 Sorgu ekranında ziyaretçi, hangi bilgilerinin ne süreyle tutulduğu konusunda
 bilgilendirilir.
 
+### Aydınlatma metni ve üçüncü taraflar
+
+KVKK 10. madde uyarınca hazırlanan aydınlatma metni `/gizlilik` adresindedir
+(sayfanın alt bilgisinden bağlantı verilir). Veri sorumlusunu, işlenen verileri,
+hukuki sebebi, saklama sürelerini, yurt dışındaki altyapı sağlayıcılarını
+(Vercel, Neon) ve KVKK 11. madde kapsamındaki hakları açıklar.
+
+Ziyaretçinin IP adresini gören üçüncü tarafları azaltmak için arayüz
+kütüphaneleri (Bootstrap 5.3.2, jQuery 3.7.1) CDN'den değil, uygulamanın kendi
+sunucusundan (`public/assets/`) yüklenir. Dosyalar resmî bütünlük özetleriyle
+(SRI) doğrulanmıştır ve sayfalarda `integrity` özniteliğiyle kontrol edilir;
+sayfalar başka hiçbir siteden dosya yüklemez.
+
 ### Uygulama güvenliği
 
 
@@ -301,6 +314,8 @@ app/Rules/                  T.C. Kimlik Numarası doğrulama kuralı
 database/seeders/           Başlangıç hesapları ve kurgusal demo verisi
 resources/views/portal.blade.php   Tek sayfalık arayüz
 resources/views/print.blade.php    Yazdırılabilir sonuç belgesi
+resources/views/gizlilik.blade.php KVKK aydınlatma metni
+public/assets/                Bootstrap ve jQuery (CDN yerine kendi sunucudan)
 routes/api.php              API rotaları
 routes/web.php              Sayfa rotaları
 tests/                      Pest testleri
@@ -309,5 +324,5 @@ tests/                      Pest testleri
 ## İletişim
 
 Sorular ve geri bildirim için canlı demonun alt kısmındaki **İletişim**
-bağlantısı kullanılabilir. E-posta adresi, spam toplayan botlara karşı sayfa
+bağlantısı kullanılabilir; veri sorumlusu bilgileri **Gizlilik** sayfasındadır. E-posta adresi, spam toplayan botlara karşı sayfa
 kaynağında açık yazılmaz; bağlantıya tıklandığında tarayıcıda oluşturulur.
