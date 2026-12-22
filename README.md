@@ -8,39 +8,42 @@ Sağlık verisi KVKK kapsamında özel nitelikli kişisel veri olduğu için pro
 veri güvenliği öncelikli tasarlanmıştır. Ayrıntılar
 [Güvenlik ve KVKK](#güvenlik-ve-kvkk) bölümündedir.
 
-> **Canlı demo:** https://lab.aliozel.dev
-> Demo sistemindeki tüm hasta ve tahlil verileri kurgusaldır.
-> Örnek sorgu: barkod `BARKOD-2026-001`, T.C. son 4 hane `8951`.
+> **Not:** Proje bir süre `lab.aliozel.dev` adresinde canlı demo olarak
+> yayında kaldı; artık yayında değildir. Uygulamanın görünümü
+> [Ekran Görüntüleri](#ekran-görüntüleri) bölümündedir ve proje
+> [Kurulum](#kurulum) adımlarıyla yerelde çalıştırılabilir.
+> Demo verisindeki tüm hasta ve tahlil kayıtları kurgusaldır. Yerelde demo verisi
+> yüklendikten sonra örnek sorgu: barkod `BARKOD-2026-001`, T.C. son 4 hane `8951`.
 
 ## Özellikler
 
-- **Hasta sorgulama** — Hasta, barkod numarası ve T.C. Kimlik Numarasının son
+- **Hasta sorgulama**: Hasta, barkod numarası ve T.C. Kimlik Numarasının son
   4 hanesiyle yalnızca kendi sonucuna ulaşır. Sonuçta ad maskeli gösterilir.
-- **Laborant paneli** — Tahlil sonucu ekleme, düzenleme, arama ve sayfalama.
-- **Maskeli ad gösterimi** — Listelerde hasta adları `A*** Y***` biçimindedir;
+- **Laborant paneli**: Tahlil sonucu ekleme, düzenleme, arama ve sayfalama.
+- **Maskeli ad gösterimi**: Listelerde hasta adları `A*** Y***` biçimindedir;
   tam ad yalnızca personel tarafından, tek tek ve loglanarak açılır.
-- **Yönetici yetkileri** — Kayıt silme, çöp kutusu ve sistem işlem logları
+- **Yönetici yetkileri**: Kayıt silme, çöp kutusu ve sistem işlem logları
   yalnızca `admin` rolündeki kullanıcılara açıktır.
-- **Çöp kutusu** — Silinen kayıtlar kalıcı olarak kaybolmaz, geri yüklenebilir.
-- **Resmî belge çıktısı** — Tahlil sonucu yazdırılabilir/PDF olarak kaydedilebilir.
-- **İşlem logları** — Ekleme, güncelleme, silme, geri yükleme, ad görüntüleme
+- **Çöp kutusu**: Silinen kayıtlar kalıcı olarak kaybolmaz, geri yüklenebilir.
+- **Resmî belge çıktısı**: Tahlil sonucu yazdırılabilir/PDF olarak kaydedilebilir.
+- **İşlem logları**: Ekleme, güncelleme, silme, geri yükleme, ad görüntüleme
   ve yazdırma işlemleri kullanıcı bilgisiyle birlikte kaydedilir.
-- **Salt okunur demo** — Herkese açık demoda kayıt eklemek, düzenlemek ve
-  silmek sunucuda kapalıdır; kimse demoya gerçek veri yazamaz.
+- **Salt okunur demo**: Herkese açık bir demoda kayıt eklemek, düzenlemek ve
+  silmek sunucuda kapatılabilir; böylece kimse demoya gerçek veri yazamaz.
 
 Sorgulama ekranı, personel girişi ve yönetim paneli tek bir sayfada
 (`/`) toplanmıştır; bölümler arası geçişte sayfa yenilenmez.
 
 ## Ekran Görüntüleri
 
-**Hasta sorgulama** — Barkod ve T.C. Kimlik Numarasının son 4 hanesiyle
+**Hasta sorgulama**: Barkod ve T.C. Kimlik Numarasının son 4 hanesiyle
 sonuç sorgulanır. Hasta adı maskeli gösterilir (`A*** Y***`); başkasının
 barkodunu tahmin eden biri tam ada ulaşamaz. Üstteki şerit, demo
 sistemindeki verilerin kurgusal olduğunu belirtir.
 
 ![Hasta sorgulama ekranı](docs/screenshots/01-hasta-sorgulama.png)
 
-**Yönetim paneli** — İstatistikler, arama, sayfalama ve kayıt işlemleri.
+**Yönetim paneli**: İstatistikler, arama, sayfalama ve kayıt işlemleri.
 Hasta adları varsayılan olarak maskelidir; göz düğmesi tam adı yalnızca o
 satırda açar ve her açılış loglanır. Tam ad sayfaya baştan gömülmez, yetki
 kontrolü yapan bir uç noktadan tek tek istenir. Silme, çöp kutusu ve sistem
@@ -66,7 +69,7 @@ logları yalnızca yönetici rolüne açıktır.
   </tr>
 </table>
 
-**Test belgesi** — Demo sisteminden alınan çıktılar başlıkta ve filigranla
+**Test belgesi**: Demo sisteminden alınan çıktılar başlıkta ve filigranla
 "TEST BELGESİ" olarak işaretlenir, "elektronik imzalıdır" ibaresi kaldırılır.
 
 <img src="docs/screenshots/05-test-belgesi.png" alt="TEST BELGESİ filigranlı yazdırma çıktısı" width="600">
@@ -96,8 +99,9 @@ T.C. Kimlik Numaralarını kabul eden standart kurala döner.
 
 ### Salt okunur demo
 
-Canlı demo (`lab.aliozel.dev`) ayrıca **salt okunurdur** (`DEMO_READONLY=true`).
-Personel ya da yönetici olarak giriş yapılsa bile kayıt eklenemez,
+Herkese açık bir demo ayrıca **salt okunur** çalıştırılabilir
+(`DEMO_READONLY=true`); canlı demo bu ayarla yayındaydı. Bu modda personel ya da
+yönetici olarak giriş yapılsa bile kayıt eklenemez,
 düzenlenemez, silinemez ve çöp kutusundan geri yüklenemez; böylece kimse
 demoya gerçek bir hasta adı ya da tahlil sonucu yazamaz. Bu dört istek
 sunucuda `BlockWritesInReadonlyDemo` ara katmanıyla, denetleyiciye hiç
@@ -114,8 +118,8 @@ sunucu yeniden başlatılır; kapatmak için değer `false` yapılır.
 
 > **Not:** Gerçek hasta verisiyle çalışacak bir kurulumda KVKK'nın özel
 > nitelikli veri ve yurt dışına aktarım hükümleri ayrıca değerlendirilmelidir.
-> Demo, verinin yurt dışındaki bulut sağlayıcılarda (Vercel, Neon) tutulduğu
-> bir mimariyle yayındadır; bu yüzden yalnızca kurgusal veriyle çalışır.
+> Canlı demo, verinin yurt dışındaki bulut sağlayıcılarda (Vercel, Neon)
+> tutulduğu bir mimariyle yayındaydı; bu yüzden yalnızca kurgusal veriyle çalıştı.
 
 ### Erişim kayıtları
 
@@ -159,33 +163,33 @@ sayfalar başka hiçbir siteden dosya yüklemez.
 ### Uygulama güvenliği
 
 
-- **T.C. Kimlik Numarası doğrulaması** — Hem sunucuda
+- **T.C. Kimlik Numarası doğrulaması**: Hem sunucuda
   (`app/Rules/TurkishIdentityNumber.php`) hem tarayıcıda aynı algoritma çalışır:
   11 hane, yalnızca rakam, ilk hane sıfır olamaz ve iki basamak doğrulama
   kuralı sağlanmalıdır. Bu kuralın doğal sonucu olarak geçerli bir numara
   daima çift rakamla biter.
-- **Kimlik numarası sızdırılmaz** — `Patient` modelinde varsayılan olarak
+- **Kimlik numarası sızdırılmaz**: `Patient` modelinde varsayılan olarak
   gizlidir; yalnızca yetkili belge uç noktasında görünür kılınır. Herkese açık
   sorgulama yanıtında hiçbir koşulda yer almaz.
-- **İstek sınırlama** — Giriş ve hasta sorgulama uç noktalarında IP başına
+- **İstek sınırlama**: Giriş ve hasta sorgulama uç noktalarında IP başına
   dakikalık istek limiti vardır. Vercel'de istekler bir aracı üzerinden
   geldiği için ziyaretçinin gerçek IP'si Vercel'in yazdığı `X-Forwarded-For`
   başlığından okunur; aksi halde tüm ziyaretçiler aynı sayacı paylaşırdı.
   Hasta sorgusu ve personel girişinin sayaçları ayrıdır; hatalı sorgular
   personelin girişini engellemez.
-- **Barkod başına kilit** — Aynı barkoda 1 saat içinde 5 hatalı sorgudan sonra
+- **Barkod başına kilit**: Aynı barkoda 1 saat içinde 5 hatalı sorgudan sonra
   o barkod kilitlenir; çok sayıda IP kullanan bir saldırgan da durdurulur.
   Kilit var olmayan barkodlar için de aynı şekilde işler, böylece kilit mesajı
   bir barkodun var olup olmadığını ele vermez.
-- **Tahmin edilemeyen barkodlar** — Yeni kayıtların barkodu kullanıcıdan
+- **Tahmin edilemeyen barkodlar**: Yeni kayıtların barkodu kullanıcıdan
   alınmaz; kriptografik olarak güvenli rastgelelikle üretilir
   (`LP-` + 8 karakter, yaklaşık 10¹² ihtimal).
-- **Token tabanlı kimlik doğrulama** — Laravel Sanctum. Token'lar 8 saat sonra
+- **Token tabanlı kimlik doğrulama**: Laravel Sanctum. Token'lar 8 saat sonra
   geçersiz olur; çıkış yapıldığında sunucu tarafında da iptal edilir.
-- **Varsayılan şifre yok** — Başlangıç kullanıcılarının şifreleri yalnızca
+- **Varsayılan şifre yok**: Başlangıç kullanıcılarının şifreleri yalnızca
   ortam değişkenlerinden okunur. Değer eksik ya da 12 karakterden kısaysa
   kurulum hata verip durur.
-- **XSS koruması** — Veritabanından gelen tüm metinler arayüze basılmadan önce
+- **XSS koruması**: Veritabanından gelen tüm metinler arayüze basılmadan önce
   kaçışlanır; hasta adı gibi alanlar ayrıca sunucuda biçim doğrulamasından geçer.
 
 ## Kurulum
@@ -245,7 +249,8 @@ demo verisi yalnızca gerçek bir kişiye ait olamayacak demo numaralarını kul
 
 ## Dağıtım (Vercel)
 
-Uygulama Vercel'in ücretsiz Hobby planında, topluluk PHP runtime'ı ile çalışır.
+Uygulama Vercel'in ücretsiz Hobby planında, topluluk PHP runtime'ı
+(`vercel-php`) ile çalışacak şekilde hazırlanmıştır; canlı demo bu yöntemle yayındaydı.
 Gerekli dosyalar depoda hazırdır: `vercel.json`, `api/index.php`, `.vercelignore`.
 
 Vercel sunucusuz (serverless) çalıştığı için iki kısıt vardır:
@@ -264,7 +269,7 @@ Vercel sunucusuz (serverless) çalıştığı için iki kısıt vardır:
 2. Depoyu GitHub'a gönderin ve Vercel'de "Import Project" ile bağlayın.
 3. Vercel proje ayarlarında aşağıdaki ortam değişkenlerini tanımlayın.
 4. Veritabanı tablolarını ve başlangıç hesaplarını yerelden oluşturun (Vercel
-   build sırasında migration çalıştırılmaz — birden fazla örnek aynı anda
+   build sırasında migration çalıştırılmaz, çünkü birden fazla örnek aynı anda
    başlayabilir). Bunun için git'e girmeyen geçici bir env dosyasına
    (ör. `.env.uzak`) veritabanı bilgilerini, `DEMO_MODE=true` ve `SEED_*`
    değerlerini yazın, komutları `APP_ENV=uzak` ile çalıştırın ve iş bitince
@@ -323,6 +328,9 @@ tests/                      Pest testleri
 
 ## İletişim
 
-Sorular ve geri bildirim için canlı demonun alt kısmındaki **İletişim**
-bağlantısı kullanılabilir; veri sorumlusu bilgileri **Gizlilik** sayfasındadır. E-posta adresi, spam toplayan botlara karşı sayfa
-kaynağında açık yazılmaz; bağlantıya tıklandığında tarayıcıda oluşturulur.
+Sorular ve geri bildirim için GitHub üzerinden issue açılabilir.
+
+Uygulamanın alt bilgisinde **İletişim** ve **Gizlilik** bağlantıları vardır;
+veri sorumlusu bilgileri Gizlilik sayfasındadır. E-posta adresi, spam toplayan
+botlara karşı sayfa kaynağında açık yazılmaz; bağlantıya tıklandığında
+tarayıcıda oluşturulur.
